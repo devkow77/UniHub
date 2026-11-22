@@ -39,6 +39,12 @@ function ProfilePage() {
   const initials =
     `${user.firstName[0] ?? ""}${user.lastName[0] ?? ""}`.toUpperCase();
 
+  const avatarSrc = user.avatarUrl
+    ? user.avatarUrl.startsWith("/uploads/")
+      ? `${import.meta.env.VITE_API_URL}${user.avatarUrl}`
+      : user.avatarUrl
+    : "";
+
   return (
     <>
       <Navbar />
@@ -59,9 +65,9 @@ function ProfilePage() {
 
               <div className="px-5 pb-6 sm:px-8 sm:pb-8">
                 <div className="-mt-16 mb-6 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-[#171b2e] bg-linear-to-br from-violet-500 to-blue-600 text-4xl font-bold shadow-xl">
-                  {user.avatarUrl ? (
+                  {avatarSrc ? (
                     <img
-                      src={user.avatarUrl}
+                      src={avatarSrc}
                       alt={`${user.firstName} ${user.lastName}`}
                       className="h-full w-full object-cover"
                     />

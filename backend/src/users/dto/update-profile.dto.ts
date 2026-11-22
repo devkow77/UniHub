@@ -7,7 +7,6 @@ import {
   Min,
   Matches,
   MaxLength,
-  IsUrl,
 } from 'class-validator';
 
 export class UpdateProfileDto {
@@ -49,6 +48,8 @@ export class UpdateProfileDto {
   studyYear?: number;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
+  @MaxLength(500)
+  @Matches(/^(https?:\/\/.+|\/uploads\/avatars\/.+)$/)
   avatarUrl?: string | null;
 }

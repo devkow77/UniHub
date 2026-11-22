@@ -5,6 +5,7 @@ import { profileSchema, type ProfileFormData } from "../schemas/profile.schema";
 import { useUpdateProfile } from "../hooks/useUpdateProfile";
 import axios from "axios";
 import { User, ImagePlus, ChevronDown } from "lucide-react";
+import { uploadAvatar } from "../../../services/avatar.service";
 
 interface EditProfileFormProps {
   initialData: ProfileFormData;
@@ -17,17 +18,19 @@ export function EditProfileForm({
 }: EditProfileFormProps) {
   const [errorMessage, setErrorMessage] = useState("");
   const [failedAvatarSrc, setFailedAvatarSrc] = useState<string | null>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [selectedAvatarFile, setSelectedAvatarFile] = useState<File | null>(
+    null,
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const avatarPreviewRef = useRef<string | null>(null);
-  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
 
   const updateProfile = useUpdateProfile();
 
   const {
     control,
     handleSubmit,
-    reset,
     register,
     setValue,
     formState: { errors, isSubmitting },
@@ -37,7 +40,13 @@ export function EditProfileForm({
   });
 
   const avatarUrl = useWatch({ control, name: "avatarUrl" });
-  const previewSrc = avatarPreview || avatarUrl || "";
+  const previewSrc = avatarPreview
+    ? avatarPreview
+    : avatarUrl
+      ? avatarUrl.startsWith("/uploads/")
+        ? `${import.meta.env.VITE_API_URL}${avatarUrl}`
+        : avatarUrl
+      : "";
 
   const clearAvatarPreview = () => {
     if (avatarPreviewRef.current) {
@@ -65,15 +74,18 @@ export function EditProfileForm({
     };
   }, []);
 
-  useEffect(() => {
-    reset(initialData);
-  }, [initialData, reset]);
-
   const onSubmit = async (data: ProfileFormData) => {
+    console.log("DANE Z FORMULARZA:", data);
     setErrorMessage("");
 
     try {
-      await updateProfile.mutateAsync(data);
+      let avatarUrl = data.avatarUrl;
+
+      if (selectedAvatarFile) {
+        avatarUrl = await uploadAvatar(selectedAvatarFile);
+      }
+
+      await updateProfile.mutateAsync({ ...data, avatarUrl });
       onCancel();
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
@@ -317,6 +329,7 @@ export function EditProfileForm({
 
                     setErrorMessage("");
                     showFilePreview(file);
+                    setSelectedAvatarFile(file);
                   }
                 }}
               />
@@ -340,7 +353,7 @@ export function EditProfileForm({
 
           <input
             id="avatarUrl"
-            type="url"
+            type="text"
             {...register("avatarUrl")}
             onChange={(event) => {
               setValue("avatarUrl", event.target.value, {
