@@ -28,8 +28,16 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
-  findAll(@Query('page') page = '1', @Query('limit') limit = '20') {
-    return this.usersService.findAll(Number(page), Number(limit));
+  findAll(
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
+    @Query('search') search?: string,
+  ) {
+    return this.usersService.findAll(
+      Number(page) || 1,
+      Number(limit) || 20,
+      search || '',
+    );
   }
 
   @UseGuards(JwtAuthGuard)
@@ -80,12 +88,11 @@ export class UsersController {
       },
     }),
   )
-
   async uploadAvatar(
     @CurrentUser() user: any,
     @UploadedFile() file: Express.Multer.File,
-  ){
-    if(!file){
+  ) {
+    if (!file) {
       throw new BadRequestException('Avatar file is required.');
     }
 

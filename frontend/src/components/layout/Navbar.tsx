@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { GraduationCap, UserRound, LogOut, Menu, X } from "lucide-react";
+import {
+  GraduationCap,
+  UserRound,
+  LogOut,
+  Menu,
+  X,
+  Users,
+  ChevronDown,
+} from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { logoutUser } from "../../services/auth.service";
 import { useAuthStore } from "../../stores/auth.store";
@@ -13,6 +21,7 @@ function Navbar() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
     setIsLoggingOut(true);
@@ -56,22 +65,58 @@ function Navbar() {
         {/* Menu desktopowe */}
         <nav className="hidden items-center gap-6 md:flex">
           <Link
-            to="/profile"
+            to="/users"
             className="flex items-center gap-2 text-sm font-medium text-gray-300 transition hover:text-violet-400"
           >
-            <UserRound size={18} />
-            Mój profil
+            <Users size={18} />
+            Nowi znajomi
           </Link>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            disabled={isLoggingOut}
-            className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium text-gray-300 transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50"
+          <div
+            className="relative"
+            onMouseEnter={() => setIsProfileMenuOpen(true)}
+            onMouseLeave={() => setIsProfileMenuOpen(false)}
           >
-            <LogOut size={18} />
-            {isLoggingOut ? "Wylogowywanie..." : "Wyloguj się"}
-          </button>
+            <button
+              type="button"
+              onClick={() => setIsProfileMenuOpen((prev) => !prev)}
+              className="flex items-center gap-2 text-sm font-medium text-gray-300 transition hover:text-violet-400"
+            >
+              <UserRound size={18} />
+              Mój profil
+              <ChevronDown
+                size={16}
+                className={`transition-transform ${
+                  isProfileMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {isProfileMenuOpen && (
+              <div className="absolute right-0 top-full z-50 w-52 rounded-xl border border-white/10 bg-[#171b2e] p-2 shadow-xl">
+                <Link
+                  to="/profile"
+                  onClick={() => setIsProfileMenuOpen(false)}
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-300 transition hover:bg-violet-500/10 hover:text-violet-400"
+                >
+                  <UserRound size={17} />
+                  Mój profil
+                </Link>
+
+                <div className="my-1 border-t border-white/10" />
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+                >
+                  <LogOut size={17} />
+                  {isLoggingOut ? "Wylogowywanie..." : "Wyloguj się"}
+                </button>
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Przycisk hamburgera - mobile */}
@@ -96,6 +141,13 @@ function Navbar() {
       >
         <div className="min-h-0">
           <nav className="space-y-2 border-t border-white/10 px-4 py-4 sm:px-6">
+            <Link
+              to="/users"
+              className="flex items-center gap-2 text-sm font-medium text-gray-300 transition hover:text-violet-400"
+            >
+              <Users size={18} />
+              Nowi znajomi
+            </Link>
             <Link
               to="/profile"
               onClick={() => setIsMenuOpen(false)}

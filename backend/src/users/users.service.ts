@@ -18,19 +18,28 @@ export class UsersService {
     private readonly authService: AuthService,
   ) {}
 
-  // Pobieranie wszystkich użytkowników
-
-  async findAll(page = 1, limit = 20) {
+  // Pobieranie użytkowników z wyszukiwaniem
+  async findAll(page = 1, limit = 20, search = '') {
     const safePage = Math.max(1, Math.floor(page) || 1);
     const safeLimit = Math.min(100, Math.max(1, Math.floor(limit) || 20));
 
     const skip = (safePage - 1) * safeLimit;
+    const searchTerm = search.trim();
+
+    const where = {
+      isActive: true,
+      ...(searchTerm && {
+        OR: [
+          { firstName: { contains: searchTerm, mode: 'insensitive' as const } },
+          { lastName: { contains: searchTerm, mode: 'insensitive' as const } },
+          { username: { contains: searchTerm, mode: 'insensitive' as const } },
+        ],
+      }),
+    };
 
     const [users, total] = await this.prisma.$transaction([
       this.prisma.user.findMany({
-        where: {
-          isActive: true,
-        },
+        where,
         select: {
           id: true,
           username: true,
@@ -48,11 +57,7 @@ export class UsersService {
         skip,
         take: safeLimit,
       }),
-      this.prisma.user.count({
-        where: {
-          isActive: true,
-        },
-      }),
+      this.prisma.user.count({ where }),
     ]);
 
     return {

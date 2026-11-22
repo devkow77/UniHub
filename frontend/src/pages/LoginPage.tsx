@@ -87,23 +87,23 @@ function LoginPage() {
             <div className="absolute inset-8 rounded-full border border-white/10" />
             <div className="absolute inset-16 rounded-full border border-white/10" />
 
-            <div className="flex h-32 w-32 items-center justify-center rounded-3xl bg-linear-to-br from-violet-500 to-blue-600 shadow-2xl shadow-violet-900/50">
+            <div className="flex h-32 w-32 items-center justify-center rounded-full bg-linear-to-br from-violet-500 to-blue-600 shadow-2xl shadow-violet-900/50">
               <GraduationCap size={64} strokeWidth={1.5} />
             </div>
 
-            <div className="absolute -right-4 top-12 rounded-2xl border border-white/10 bg-[#20243a] p-4 shadow-xl">
+            <div className="absolute -right-4 top-12 rounded-full border border-white/10 bg-[#20243a] p-4 shadow-xl">
               <Users size={25} className="text-blue-400" />
             </div>
 
-            <div className="absolute -bottom-2 left-0 rounded-2xl border border-white/10 bg-[#20243a] p-4 shadow-xl">
+            <div className="absolute -bottom-2 left-0 rounded-full border border-white/10 bg-[#20243a] p-4 shadow-xl">
               <Sparkles size={25} className="text-violet-400" />
             </div>
           </div>
 
           <h1 className="mb-5 text-4xl font-bold leading-tight">
-            Stwórzmy razem coś.
+            Stwórz swój wymarzony
             <span className="block bg-linear-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
-              wyjątkowego.
+              zespół.
             </span>
           </h1>
 
@@ -114,7 +114,7 @@ function LoginPage() {
         </div>
 
         <p className="relative z-10 text-sm text-gray-500 text-center">
-          © 2026 Platforma UniHub - Twoja społeczność studentów.
+          © 2026 Platforma UniHub - twoja społeczność studentów.
         </p>
       </section>
 
@@ -135,7 +135,7 @@ function LoginPage() {
               Witaj ponownie!
             </h2>
             <p className="text-gray-400">
-              Zaloguj się i wróć do swojej społeczności.
+              Zaloguj się i wróć do swojej zespołu.
             </p>
           </div>
 
