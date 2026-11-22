@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router";
 import LoginPage from "./pages/LoginPage";
 import ProtectedRoute from "./layouts/ProtectedRoute";
 import ProfilePage from "./pages/ProfilePage";
+import PublicProfilePage from "./pages/PublicProfilePage";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Route path="/register" element={<div>Rejestracja</div>} />
       <Route element={<ProtectedRoute />}>
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/users/:id" element={<PublicProfilePage />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>

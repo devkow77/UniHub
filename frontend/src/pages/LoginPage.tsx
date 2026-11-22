@@ -152,7 +152,6 @@ function LoginPage() {
                 type="email"
                 {...register("email")}
                 placeholder="student@example.com"
-                value="test@unihub.pl"
                 className="w-full rounded-xl border border-white/10 bg-[#171b2e] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
               />
               {errors.email && (
