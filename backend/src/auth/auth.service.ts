@@ -1,9 +1,14 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  Injectable,
+  UnauthorizedException,
+  ConflictException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from './login.dto.js';
 import * as argon2 from 'argon2';
 import { randomBytes, createHash } from 'crypto';
+import { RegisterDto } from './dto/register.dto.js';
 
 @Injectable()
 export class AuthService {
@@ -36,6 +41,50 @@ export class AuthService {
     return {
       accessToken,
       refreshToken,
+    };
+  }
+
+  // Rejestracja nowego użytkownika
+  async register(dto: RegisterDto) {
+    const existingUser = await this.prisma.user.findFirst({
+      where: {
+        OR: [{ email: dto.email }, { username: dto.username }],
+      },
+    });
+
+    if (existingUser) {
+      if (existingUser.email === dto.email) {
+        throw new ConflictException('Email is already taken');
+      }
+
+      throw new ConflictException('Username is already taken');
+    }
+
+    const hashedPassword = await argon2.hash(dto.password);
+
+    const user = await this.prisma.user.create({
+      data: {
+        email: dto.email,
+        password: hashedPassword,
+        firstName: dto.firstName,
+        lastName: dto.lastName,
+        username: dto.username,
+        university: dto.university || null,
+        fieldOfStudy: dto.fieldOfStudy || null,
+        studyYear: dto.studyYear ?? null,
+      },
+    });
+
+    return {
+      message: 'User registered successfully',
+      user: {
+        id: user.id,
+        email: user.email,
+        username: user.username,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role: user.role,
+      },
     };
   }
 
@@ -187,10 +236,12 @@ export class AuthService {
     };
   }
 
+  // Generowanie refresh tokenu
   private generateRefreshToken(): string {
     return randomBytes(64).toString('hex');
   }
 
+  // Hashowanie tokenu
   private hashToken(token: string): string {
     return createHash('sha256').update(token).digest('hex');
   }

@@ -11,6 +11,7 @@ import type { Request, Response } from 'express';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './login.dto.js';
 import { ensureCsrfSession, generateCsrfToken } from './csrf.js';
+import { RegisterDto } from './dto/register.dto.js';
 
 const ACCESS_COOKIE_NAME = 'unihub_access';
 const REFRESH_COOKIE_NAME = 'unihub_refresh';
@@ -35,6 +36,7 @@ const refreshCookieOptions = {
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  // Generowanie tokena CSRF
   @Get('csrf')
   getCsrfToken(
     @Req() request: Request,
@@ -50,6 +52,18 @@ export class AuthController {
     return { csrfToken };
   }
 
+  // Rejestracja użytkownika
+  @Post('register')
+  async register(
+    @Body() dto: RegisterDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const { message, user } = await this.authService.register(dto);
+
+    return { message, user };
+  }
+
+  // Logowanie użytkownika
   @Post('login')
   async login(
     @Body() dto: LoginDto,
@@ -65,6 +79,7 @@ export class AuthController {
     return { user };
   }
 
+  // Odświeżanie tokena
   @Post('refresh')
   async refresh(
     @Req() request: Request,
@@ -93,6 +108,7 @@ export class AuthController {
     return { message: 'Token refreshed successfully' };
   }
 
+  // Wylogowanie użytkownika
   @Post('logout')
   async logout(
     @Req() request: Request,

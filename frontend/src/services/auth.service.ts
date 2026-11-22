@@ -39,3 +39,19 @@ export async function getCurrentUser(): Promise<AuthUser> {
 export async function logoutUser(): Promise<void> {
   await api.post("/auth/logout");
 }
+
+// Rejestracja użytkownika
+export async function registerUser(data: {
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  username: string;
+  university?: string;
+  fieldOfStudy?: string;
+  studyYear?: number;
+}): Promise<LoginResponse> {
+  const response = await api.post<LoginResponse>("/auth/register", data);
+
+  return response.data;
+}

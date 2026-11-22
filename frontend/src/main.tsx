@@ -6,6 +6,7 @@ import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./lib/api-interceptors";
 import App from "./App";
+import { Toaster } from "sonner";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +22,7 @@ const root = document.getElementById("root");
 ReactDOM.createRoot(root!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
+      <Toaster position="top-right" richColors theme="dark" duration={3000} />
       <RouterProvider router={router} />
     </QueryClientProvider>
   </StrictMode>,
