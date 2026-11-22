@@ -50,5 +50,5 @@ export class UpdateProfileDto {
 
   @IsOptional()
   @IsUrl()
-  avatarUrl?: string;
+  avatarUrl?: string | null;
 }

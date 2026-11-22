@@ -101,9 +101,9 @@ function LoginPage() {
           </div>
 
           <h1 className="mb-5 text-4xl font-bold leading-tight">
-            Your university life,
+            Stwórzmy razem coś.
             <span className="block bg-linear-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
-              connected.
+              wyjątkowego.
             </span>
           </h1>
 
@@ -114,7 +114,7 @@ function LoginPage() {
         </div>
 
         <p className="relative z-10 text-sm text-gray-500 text-center">
-          © 2026 UniHub. Connect. Learn. Build.
+          © 2026 Platforma UniHub - Twoja społeczność studentów.
         </p>
       </section>
 
@@ -152,6 +152,7 @@ function LoginPage() {
                 type="email"
                 {...register("email")}
                 placeholder="student@example.com"
+                value="test@unihub.pl"
                 className="w-full rounded-xl border border-white/10 bg-[#171b2e] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
               />
               {errors.email && (
@@ -174,6 +175,7 @@ function LoginPage() {
                   type={showPassword ? "text" : "password"}
                   {...register("password")}
                   placeholder="Wpisz swoje hasło"
+                  value="TestPassword456!"
                   className="w-full rounded-xl border border-white/10 bg-[#171b2e] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
                 />
                 <button

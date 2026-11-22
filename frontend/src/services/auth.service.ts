@@ -7,6 +7,11 @@ export interface AuthUser {
   firstName: string;
   lastName: string;
   role: string;
+  bio: string | null;
+  university: string | null;
+  fieldOfStudy: string | null;
+  studyYear: number | null;
+  avatarUrl: string | null;
 }
 
 export interface LoginResponse {
