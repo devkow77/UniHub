@@ -21,6 +21,7 @@ import { ChangePasswordDto } from './dto/change-password.dto.js';
 import type { Request, Response } from 'express';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
+import { mkdirSync } from 'fs';
 import { extname } from 'path';
 
 @Controller('users')
@@ -98,6 +99,49 @@ export class UsersController {
 
     return this.usersService.updateProfile(user.id, {
       avatarUrl: `/uploads/avatars/${file.filename}`,
+    });
+  }
+
+  @Post('me/cover')
+  @UseGuards(JwtAuthGuard)
+  @UseInterceptors(
+    FileInterceptor('cover', {
+      storage: diskStorage({
+        destination: (_req, _file, callback) => {
+          const destination = './uploads/covers';
+          mkdirSync(destination, { recursive: true });
+          callback(null, destination);
+        },
+        filename: (req: Request, file, callback) => {
+          const uniqueName = `${Date.now()}-${Math.round(Math.random() * 1e9)}${extname(file.originalname)}`;
+          callback(null, uniqueName);
+        },
+      }),
+      fileFilter: (_req, file, callback) => {
+        if (!file.mimetype.match(/\/(jpg|jpeg|png|webp)$/)) {
+          return callback(
+            new BadRequestException('Only image files are allowed'),
+            false,
+          );
+        }
+
+        callback(null, true);
+      },
+      limits: {
+        fileSize: 8 * 1024 * 1024,
+      },
+    }),
+  )
+  async uploadCover(
+    @CurrentUser() user: any,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Cover file is required.');
+    }
+
+    return this.usersService.updateProfile(user.id, {
+      coverUrl: `/uploads/covers/${file.filename}`,
     });
   }
 

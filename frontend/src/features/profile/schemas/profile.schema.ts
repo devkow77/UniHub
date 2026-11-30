@@ -17,6 +17,11 @@ export const profileSchema = z.object({
     z.string().regex(/^\/uploads\/avatars\/.+$/),
     z.literal(""),
   ]),
+  coverUrl: z.union([
+    z.string().url(),
+    z.string().regex(/^\/uploads\/covers\/.+$/),
+    z.literal(""),
+  ]),
 });
 
 export type ProfileFormData = z.infer<typeof profileSchema>;

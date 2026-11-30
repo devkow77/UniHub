@@ -52,4 +52,10 @@ export class UpdateProfileDto {
   @MaxLength(500)
   @Matches(/^(https?:\/\/.+|\/uploads\/avatars\/.+)$/)
   avatarUrl?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  @Matches(/^(https?:\/\/.+|\/uploads\/covers\/.+)$/)
+  coverUrl?: string | null;
 }

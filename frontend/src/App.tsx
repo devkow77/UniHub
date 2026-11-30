@@ -5,6 +5,7 @@ import ProfilePage from "./pages/ProfilePage";
 import PublicProfilePage from "./pages/PublicProfilePage";
 import UsersPage from "./pages/UsersPage";
 import RegisterPage from "./pages/RegisterPage";
+import FriendRequestsPage from "./pages/FriendsRequestsPage";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/users/:id" element={<PublicProfilePage />} />
         <Route path="/users" element={<UsersPage />} />
+        <Route path="/friends/requests" element={<FriendRequestsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>

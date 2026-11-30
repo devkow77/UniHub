@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service.js';
-import { LoginDto } from './login.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 import { ensureCsrfSession, generateCsrfToken } from './csrf.js';
 import { RegisterDto } from './dto/register.dto.js';
 

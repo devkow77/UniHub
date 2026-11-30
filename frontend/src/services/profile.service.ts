@@ -7,6 +7,7 @@ export async function updateProfile(data: ProfileFormData): Promise<AuthUser> {
     ...data,
     studyYear: data.studyYear ?? undefined,
     avatarUrl: data.avatarUrl || null,
+    coverUrl: data.coverUrl || null,
   };
 
   const response = await api.patch<AuthUser>("/users/me", payload);

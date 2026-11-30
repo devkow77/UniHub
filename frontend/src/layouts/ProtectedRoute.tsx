@@ -1,15 +1,12 @@
 import { Navigate, Outlet } from "react-router";
 import { useCurrentUser } from "../features/auth/hooks/useCurrentUser";
+import { SessionLoading } from "../features/auth/components/SessionLoading";
 
 function ProtectedRoute() {
   const { isLoading, isError } = useCurrentUser();
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0b0d17] text-white">
-        <p className="text-gray-400">Sprawdzanie sesji...</p>
-      </div>
-    );
+    return <SessionLoading />;
   }
 
   if (isError) {

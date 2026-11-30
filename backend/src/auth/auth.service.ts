@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { JwtService } from '@nestjs/jwt';
-import { LoginDto } from './login.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 import * as argon2 from 'argon2';
 import { randomBytes, createHash } from 'crypto';
 import { RegisterDto } from './dto/register.dto.js';

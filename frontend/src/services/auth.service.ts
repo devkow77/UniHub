@@ -12,6 +12,7 @@ export interface AuthUser {
   fieldOfStudy: string | null;
   studyYear: number | null;
   avatarUrl: string | null;
+  coverUrl: string | null;
 }
 
 export interface LoginResponse {

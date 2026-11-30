@@ -8,6 +8,7 @@ export interface PublicProfile {
   university: string | null;
   fieldOfStudy: string | null;
   avatarUrl: string | null;
+  coverUrl: string | null;
   bio: string | null;
   createdAt: string;
 }

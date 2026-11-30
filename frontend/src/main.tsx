@@ -7,6 +7,16 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./lib/api-interceptors";
 import App from "./App";
 import { Toaster } from "sonner";
+import { ThemeProvider, useTheme } from "@/components/theme-provider";
+import { ModeToggle } from "@/components/mode-toggle";
+
+function ThemedToaster() {
+  const { theme } = useTheme();
+
+  return (
+    <Toaster position="top-center" richColors theme={theme} duration={3000} />
+  );
+}
 
 const queryClient = new QueryClient();
 
@@ -21,9 +31,12 @@ const root = document.getElementById("root");
 
 ReactDOM.createRoot(root!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <Toaster position="top-right" richColors theme="dark" duration={3000} />
-      <RouterProvider router={router} />
-    </QueryClientProvider>
+    <ThemeProvider defaultTheme="dark" storageKey="unihub-theme">
+      <QueryClientProvider client={queryClient}>
+        <ThemedToaster />
+        <ModeToggle />
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </ThemeProvider>
   </StrictMode>,
 );

@@ -4,7 +4,6 @@ import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
 import { join } from 'path';
-
 import { ensureCsrfSession, doubleCsrfProtection } from './auth/csrf.js';
 
 async function bootstrap() {
